@@ -1,6 +1,6 @@
 # PocketPlan • Team Project IT
 
-**Public application** • Pending deployment  
+**Grade 3.0 demonstration** • Local run, subject to lecturer agreement. No hosted instance.  
 **Course GitHub repository** • [vistula-team-project-73195/pocketplan](https://github.com/vistula-team-project-73195/pocketplan) · [Pull requests](https://github.com/vistula-team-project-73195/pocketplan/pulls)  
 [Local demonstration](http://127.0.0.1:8000/) · [Interactive API](http://127.0.0.1:8000/docs) · [Architecture](docs/design.md) · [Deployment and submission](docs/release.md) · [Course assessment](https://vistula.devlabs.pl/grading/)
 

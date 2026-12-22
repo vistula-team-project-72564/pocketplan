@@ -2,7 +2,7 @@
 
 ## GitHub collaboration
 
-The [course repository](https://github.com/vistula-team-project-73195/pocketplan) is intended for public assessment. Grant write access to student 72564 for shared branches or use a fork and pull requests.
+The [course repository](https://github.com/vistula-team-project-73195/pocketplan) is public. Grant write access to student 72564 for shared branches or use a fork and pull requests.
 
 Each person should clone the repository under their own identity, make a substantive change on a feature branch, add tests and open a pull request. Review each other's diffs and run the test suite before merging. For example, one person could implement a monthly comparison query and API tests. The other could implement a dashboard comparison view with browser tests. Retain the actual commits, reviews and PR links. Update the README with verified contributions and URLs.
 
