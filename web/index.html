@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>PocketPlan · Student budget</title>
+    <link rel="stylesheet" href="/style.css" />
+    <script defer src="/app.js"></script>
+  </head>
+  <body>
+    <header>
+      <nav>
+        <strong><i>P</i> PocketPlan</strong><span id="who"></span
+        ><button hidden id="logout">Sign out</button>
+      </nav>
+    </header>
+    <main>
+      <form id="auth" hidden class="card">
+        <small>STUDENT BUDGET</small>
+        <h1>Your monthly plan</h1>
+        <label
+          >Username<input
+            name="username"
+            required
+            pattern="[a-zA-Z0-9_]{3,30}"
+            placeholder="3–30 letters, numbers or underscores"
+        /></label>
+        <label
+          >Password<input
+            name="password"
+            required
+            type="password"
+            minlength="10"
+            maxlength="128"
+            placeholder="At least 10 characters"
+        /></label>
+        <button class="primary" value="login">Sign in</button>
+        <button value="register">Create account</button>
+      </form>
+      <section hidden id="board">
+        <div class="line">
+          <h1>Overview</h1>
+          <input
+            aria-label="Statement month"
+            id="month"
+            type="month"
+            required
+          /><button class="primary" id="add">＋ Add expense</button>
+        </div>
+        <div class="grid">
+          <article class="card dark">
+            <div class="line">
+              <small>MONTHLY BALANCE</small
+              ><button id="limit">Edit budget</button>
+            </div>
+            <h2 id="balance"></h2>
+            <p id="caption"></p>
+            <progress max="100" value="0" aria-label="Budget used"></progress>
+            <div class="line">
+              <span id="used"></span><span id="budget"></span>
+            </div>
+          </article>
+          <article class="card">
+            <small>SPENDING BY CATEGORY</small>
+            <div id="chart"></div>
+            <div id="legend"></div>
+          </article>
+        </div>
+        <article class="card">
+          <div class="line">
+            <h3>Expenses</h3>
+            <input
+              type="search"
+              id="find"
+              placeholder="Search expenses"
+              aria-label="Search expenses"
+            /><select id="filter" aria-label="Filter by category">
+              <option value="">All categories</option>
+            </select>
+          </div>
+          <div id="items"></div>
+          <p id="count"></p>
+        </article>
+      </section>
+      <noscript>Enable JavaScript to manage expenses.</noscript>
+    </main>
+    <dialog>
+      <form id="edit">
+        <h3 id="heading"></h3>
+        <fieldset>
+          <label
+            >Description<input
+              name="title"
+              maxlength="70"
+              required
+              pattern=".*\S.*"
+          /></label>
+          <label>Category<select name="category"></select></label
+          ><label>Date<input type="date" name="day" required /></label>
+        </fieldset>
+        <label
+          >Amount (PLN)<input
+            type="number"
+            step=".01"
+            min=".01"
+            max="999999.99"
+            name="amount"
+            required
+        /></label>
+        <button class="primary">Save</button>
+        <button type="button" id="cancel">Cancel</button>
+      </form>
+    </dialog>
+    <div id="error" hidden role="alert"></div>
+  </body>
+</html>
