@@ -88,7 +88,7 @@ python browser_demo.py
 
 | Student | Verified work | Evidence |
 | --- | --- | --- |
-| [73195](https://github.com/vistula-team-project-73195) | Pending team review | Add commit and PR links |
-| [72564](https://github.com/vistula-team-project-72564) | Pending team review | Add commit and PR links |
+| Bhishma Pratap Singh Parihar · [73195](https://github.com/vistula-team-project-73195) | Pending team review | Add commit and PR links |
+| Kardelen Su Kurt · [72564](https://github.com/vistula-team-project-72564) | Pending team review | Add commit and PR links |
 
 The initial implementation, automated tests, screenshots and documentation were prepared with AI assistance. Each team member should record the changes they personally implemented, tested and reviewed. The archive alone provides no evidence of student collaboration.
