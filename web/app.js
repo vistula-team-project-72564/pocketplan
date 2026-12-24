@@ -5,6 +5,7 @@ const colors = {
   Travel: "#9e91ec",
   Study: "#7ec9db",
   Leisure: "#ef859a",
+    Health: "#dc5264",
   Other: "#b1d865",
 };
 const money = (n) =>
