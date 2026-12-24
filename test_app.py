@@ -40,6 +40,13 @@ class ApiTest(unittest.TestCase):
         self.assertEqual(c.delete(url).status_code, 404)
         self.assertFalse(c.get("/api/month/2027-01").json()["expenses"])
 
+    def test_health_category(self):
+        row = dict(ROW, title="Pharmacy", category="Health", cents=2500)
+        response = self.client.post("/api/expenses", json=row)
+        self.assertEqual(response.status_code, 201)
+        totals = self.client.get(MONTH).json()["totals"]
+        self.assertEqual(totals["Health"], 2500)
+
     def test_isolation(self):
         c = self.client
         url = self.add()
