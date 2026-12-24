@@ -77,7 +77,7 @@ class Amount(BaseModel):
 class Expense(Amount):
     title: str = Field(min_length=1, max_length=70)
     day: date
-    category: Literal["Food", "Housing", "Travel", "Study", "Leisure", "Other"]
+        category: Literal["Food", "Housing", "Travel", "Study", "Leisure", "Health", "Other"]
 
     @field_validator("day", mode="before")
     @classmethod
