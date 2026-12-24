@@ -31,6 +31,27 @@ python -m uvicorn main:app --host 127.0.0.1 --port 8000
 
 Open the local demonstration above. The first run creates pocket.db in the working directory. Keep that file between runs. DB_PATH can point to another writable location. Stop with Ctrl+C. Local HTTP uses the default SECURE_COOKIE=0. Public HTTPS requires SECURE_COOKIE=1.
 
+## Local demonstration with sample data
+
+After installing the requirements above, run one command from the project directory. This demo starts its own server. The normal server on port 8000 is optional.
+
+**Windows PowerShell**
+
+```powershell
+.\.venv\Scripts\python.exe demo.py
+```
+
+**Linux or macOS with the virtual environment active**
+
+```sh
+python demo.py
+```
+
+1. Open [the sample dashboard](http://127.0.0.1:8010/) in a private browser window to keep the session separate from the regular app. Use **Sign in** with the username and temporary password printed in the terminal.
+2. Select **December 2026**. Four expenses total 1,200 PLN against a 2,000 PLN budget. The remaining balance is 800 PLN.
+3. Add a Food expense called Lunch for 25 PLN dated 20 December 2026. Verify 775 PLN remains. Edit it to 30 PLN and verify 770 PLN remains. Delete it and verify the original 800 PLN.
+4. Stop with Ctrl+C. This removes the temporary database. To demonstrate persistence across server restarts, use the regular app on port 8000 and the steps below.
+
 ## Test the workflow
 
 1. Enter a fresh username of 3–30 letters, digits or underscores and a unique password of 10–128 characters. Choose **Create account**. The lecturer can register independently without shared credentials.
@@ -76,7 +97,7 @@ with httpx.Client(trust_env=False, base_url="http://127.0.0.1:8000/api/", header
 
 ## Verification
 
-The seven unittest cases use temporary databases. GitHub Actions is configured to run them on pushes and pull requests. For an optional browser check, stop any process on port 8765, activate the virtual environment and run the following. This replaces the three screenshots with fresh demo captures and uses a separate temporary database.
+The eight unittest cases use temporary databases. GitHub Actions is configured to run them on pushes and pull requests. For an optional browser check, stop any process on port 8765, activate the virtual environment and run the following. This replaces the three screenshots with fresh demo captures and uses a separate temporary database.
 
 ```sh
 python -m pip install playwright
@@ -88,7 +109,7 @@ python browser_demo.py
 
 | Student | Verified work | Evidence |
 | --- | --- | --- |
-| Bhishma Pratap Singh Parihar · [73195](https://github.com/vistula-team-project-73195) | Pending team review | Add commit and PR links |
-| Kardelen Su Kurt · [72564](https://github.com/vistula-team-project-72564) | Pending team review | Add commit and PR links |
+| Bhishma Pratap Singh Parihar · [73195](https://github.com/vistula-team-project-73195) | Project repository setup, AI-assisted application baseline, local demo and regression test | [Initial implementation](https://github.com/vistula-team-project-73195/pocketplan/commit/948dc7cae3c3c83138d01503f963cab1b0769257) · [Demo commit](https://github.com/vistula-team-project-73195/pocketplan/commit/85952490aacb6c6acdbb2b10ed7aadf9af3114c1) · [PR #1](https://github.com/vistula-team-project-73195/pocketplan/pull/1) |
+| Kardelen Su Kurt · [72564](https://github.com/vistula-team-project-72564) | Project fork available. Individual code contribution pending. | [Project fork](https://github.com/vistula-team-project-72564/pocketplan) |
 
-The initial implementation, automated tests, screenshots and documentation were prepared with AI assistance. Each team member should record the changes they personally implemented, tested and reviewed. The archive alone provides no evidence of student collaboration.
+The application, tests, demonstration, screenshots and documentation were prepared with AI assistance. The links above record GitHub account activity. PR #1 was created from the project owner’s account.
